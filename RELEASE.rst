@@ -1,3 +1,16 @@
+**Changes In Version 0.3.1 (Dec 17, 2026)**
+
+- BUG Fixed directed multiplex layers traversing edges backwards (use transposed supra-adjacency matrices in ``TransitionMatrix``) and restored column-stochasticity for directed monoplex + bipartite networks
+- BUG Fixed bipartite normalization for zero-outdegree states in multi-layer multiplexes (``L > 1, delta = 0``) and guarded against ``0/0`` ``NaN`` when connected bipartite targets have ``lamb = 0``
+- BUG Separated directed and undirected graphs in ``Multiplex.multigraph``, ``BipartiteAll.graph``, and ``BipartiteAll.digraph`` (fixing duplicate undirected bipartite edges in SIF output)
+- BUG Fixed ``Output.to_sif`` crash (``KeyError`` / ``TypeError``) on directed multiplex edges
+- TST Added comprehensive directed-edge unit tests in ``multixrank/tests/test_directed.py`` and updated stale directed/SIF airport snapshots
+
+**Changes In Version 0.3 (Dec 19, 2024)**
+
+- Compatibility with NumPy 2.2, NetworkX 3.4.2, pandas 2.2.3, SciPy 1.14.1, and PyYAML 6.0.2
+- Resolved NumPy 2.2 errors and pandas dependency warnings
+
 **Changes In Version 0.2 (Jul 11, 2023)**
 
 - works with latest version of scipy (v.1.11.1)
