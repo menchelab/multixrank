@@ -19,9 +19,7 @@ class TransitionMatrix:
 
         if self._transition_matrixcoo is None:
             bipartite_matrix = self.bipartite_matrix
-            self.multiplexall_supra_adj_matrix_list = []
-            for i, multiplex_obj in enumerate(self.multiplex_all.multiplex_tuple):
-                self.multiplexall_supra_adj_matrix_list.append(multiplex_obj.supra_adj_matrixcoo)
+            self.multiplexall_supra_adj_matrix_list = self.multiplex_all.supra_adj_matrix_list
 
             size1 = len(self.multiplex_all.multiplex_tuple)
             self.get_normalization_Diago()
